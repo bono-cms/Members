@@ -116,7 +116,7 @@ final class Event extends AbstractApiController
             $event['latitude'] = (float) $event['latitude'];
             $event['longitude'] = (float) $event['longitude'];
             // Link to the public event page
-            $event['url'] = $this->createUrl(
+            $event['url'] = $this->request->getBaseUrl() . $this->createUrl(
                 'Members:Event@viewAction',
                 [$event['id']]
             );
