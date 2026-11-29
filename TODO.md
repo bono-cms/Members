@@ -10,3 +10,4 @@
 - [ ] Gamification
 - [ ] Rename module to Community
 - [ ] Add drag-n-drop in map when creating an event
+- [ ] Ability to sort events in admin grid
