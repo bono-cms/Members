@@ -1,3 +1,4 @@
+
 Members module
 =========
 
@@ -13,7 +14,6 @@ Membership system for Bono CMS: member accounts, authentication, profiles, a pub
 - [Events JavaScript](#events-javascript)
 - [API](#api)
 - [Localization](#localization)
-- [Data and storage](#data-and-storage)
 - [Known limitations](#known-limitations)
 
 # Requirements
@@ -323,15 +323,7 @@ loading the script.
 
 # API
 
-JSON API under `/api/v1/members/`. Uses JWT bearer tokens instead of
-cookies. Every endpoint accepts an optional `?lang=xx` parameter to select
-the language for translated fields.
-
-# API
-
-JSON API under `/api/v1/members/`. Uses JWT bearer tokens instead of
-cookies. Every endpoint accepts an optional `?lang=xx` parameter to select
-the language for translated fields.
+JSON API under `/api/v1/members/`. Uses JWT bearer tokens instead of cookies. Every endpoint accepts an optional `?lang=xx` parameter to select the language for translated fields.
 
 The API is split into four areas:
 
@@ -349,8 +341,8 @@ Protected endpoints expect:
 Authorization: Bearer <token>
 ```
 
-Tokens are issued by the login endpoint, valid for `api.jwt_ttl` seconds.
-No refresh flow — re-login when expired. A missing or invalid token yields
+Tokens are issued by the login endpoint, valid for `api.jwt_ttl` seconds. No refresh flow — re-login when expired. A missing or invalid token yields
+
 `401 { "error": "Unauthorized" }`.
 
 All paths below are relative to `/api/v1/members/`. Error payloads and
@@ -700,8 +692,7 @@ Returns the total number of unread messages across all conversations for the aut
 
 ## API / Events
 
-Public catalog, map and click tracking, plus member event management and
-analytics.
+Public catalog, map and click tracking, plus member event management and analytics.
 
 | Method | Endpoint                    | Auth      |
 |--------|-----------------------------|-----------|
@@ -724,24 +715,82 @@ analytics.
 **200:**
 ```json
 {
-  "data": [{
-    "id": 42,
-    "cover": "https://.../800x450/abc.jpg",
-    "title": "Breakfast",
-    "description": "Monthly meetup",
-    "organizer": "My company",
-    "link": "https://example.com/register",
-    "locationName": "Business Center",
-    "latitude": 41.2995,
-    "longitude": 69.2401,
-    "startsAt": "2026-11-22 18:55:00",
-    "endsAt": "2026-11-22 22:00:00",
-    "status": "approved",
-    "creatorName": "Jane Doe",
-    "viewsCount": 120,
-    "clicksCount": 15
-  }],
-  "meta": { "page": 1, "perPage": 20, "total": 42, "totalPages": 3 }
+  "data": [
+    {
+      "id": 101,
+      "cover": "https://cdn.example.org/events/101/800x450/sf-dev-breakfast.jpg",
+      "title": "Morning Coffee & Systems Architecture",
+      "description": "Casual morning roundtable on distributed queues, caching, and API design.",
+      "organizer": "Pacific Systems Guild",
+      "link": "https://example.org/events/101/rsvp",
+      "locationName": "Ferry Building Plaza, San Francisco",
+      "latitude": 37.7955,
+      "longitude": -122.3937,
+      "startsAt": "2026-12-08 08:30:00",
+      "endsAt": "2026-12-08 10:30:00",
+      "status": "approved",
+      "creatorName": "Hannah Brooks",
+      "viewsCount": 248,
+      "clicksCount": 42
+    },
+    {
+      "id": 102,
+      "cover": "https://cdn.example.org/events/102/800x450/nyc-product-workshop.jpg",
+      "title": "Hands-On Design Systems & Accessibility Clinic",
+      "description": "Practical session auditing keyboard navigation, contrast ratios, and component tokens.",
+      "organizer": "Hudson Product Collective",
+      "link": "https://example.org/events/102/rsvp",
+      "locationName": "Chelsea Innovation Hub, New York",
+      "latitude": 40.7465,
+      "longitude": -74.0014,
+      "startsAt": "2026-12-11 14:00:00",
+      "endsAt": "2026-12-11 17:00:00",
+      "status": "approved",
+      "creatorName": "Marcus Chen",
+      "viewsCount": 519,
+      "clicksCount": 87
+    },
+    {
+      "id": 103,
+      "cover": "https://cdn.example.org/events/103/800x450/austin-founders-night.jpg",
+      "title": "Bootstrapped SaaS & Pricing Teardown",
+      "description": "Founder-led discussion covering unit economics, retention cohorts, and annual billing.",
+      "organizer": "Lone Star Builders",
+      "link": "https://example.org/events/103/rsvp",
+      "locationName": "Congress Avenue Loft, Austin",
+      "latitude": 30.2672,
+      "longitude": -97.7431,
+      "startsAt": "2026-12-15 18:00:00",
+      "endsAt": "2026-12-15 21:00:00",
+      "status": "pending",
+      "creatorName": "Devon Alvarez",
+      "viewsCount": 164,
+      "clicksCount": 29
+    },
+    {
+      "id": 104,
+      "cover": "https://cdn.example.org/events/104/800x450/chicago-data-summit.jpg",
+      "title": "Analytics Engineering & SQL Performance Lab",
+      "description": "Live query profiling, indexing strategies, and warehouse cost optimization.",
+      "organizer": "Midwest Data Forum",
+      "link": "https://example.org/events/104/rsvp",
+      "locationName": "River North Studio, Chicago",
+      "latitude": 41.8924,
+      "longitude": -87.6341,
+      "startsAt": "2026-12-18 10:00:00",
+      "endsAt": "2026-12-18 13:00:00",
+      "status": "approved",
+      "creatorName": "Rachel Kowalski",
+      "viewsCount": 312,
+      "clicksCount": 54
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "perPage": 20,
+    "total": 42,
+    "totalPages": 3
+  }
 }
 ```
 
@@ -756,8 +805,44 @@ Returns the full details of a single approved event. Records a view analytics ev
 **200:**
 ```json
 {
-  "data": { ...event... }
+  "data": [
+    {
+      "id": 105,
+      "cover": "https://cdn.example.org/events/105/800x450/seattle-cloud-meetup.jpg",
+      "title": "Edge Computing & Low-Latency APIs",
+      "description": "Evening walkthrough of edge routing, regional caching, and cold-start benchmarks.",
+      "organizer": "Cascadia Cloud Group",
+      "link": "https://example.org/events/105/rsvp",
+      "locationName": "South Lake Union Hall, Seattle",
+      "latitude": 47.6231,
+      "longitude": -122.3364,
+      "startsAt": "2026-12-21 17:30:00",
+      "endsAt": "2026-12-21 20:00:00",
+      "status": "approved",
+      "creatorName": "Claire Bennett",
+      "viewsCount": 415,
+      "clicksCount": 68
+    },
+    {
+      "id": 106,
+      "cover": "https://cdn.example.org/events/106/800x450/denver-devops-sync.jpg",
+      "title": "Zero-Downtime Migrations & Observability",
+      "description": "Practical breakdown of schema rollouts, structured logs, and alert tuning.",
+      "organizer": "Front Range SRE Meetup",
+      "link": "https://example.org/events/106/rsvp",
+      "locationName": "LoDo Tech Commons, Denver",
+      "latitude": 39.7527,
+      "longitude": -105.0001,
+      "startsAt": "2026-12-23 18:00:00",
+      "endsAt": "2026-12-23 20:30:00",
+      "status": "approved",
+      "creatorName": "David Morales",
+      "viewsCount": 289,
+      "clicksCount": 47
+    }
+  ]
 }
+
 ```
 **Errors:** `404`.
 
@@ -795,16 +880,25 @@ matching the web catalog.
   "data": [
     {
       "id": 42,
-      "title": "...",
-      "latitude": 41.29,
-      "longitude": 69.24,
-      "location_name": "...",
-      "starts_at": "2026-11-22 18:55:00",
+      "title": "Community Tech & Product Mixer",
+      "latitude": 37.7955,
+      "longitude": -122.3937,
+      "location_name": "Ferry Building Plaza, San Francisco",
+      "starts_at": "2026-12-05 18:30:00",
       "url": "https://example.com/events/42"
+    },
+    {
+      "id": 43,
+      "title": "Backend Architecture & Performance Session",
+      "latitude": 40.7465,
+      "longitude": -74.0014,
+      "location_name": "Chelsea Innovation Hub, New York",
+      "starts_at": "2026-12-10 17:00:00",
+      "url": "https://example.com/events/43"
     }
   ],
   "meta": {
-    "total": 1,
+    "total": 2,
     "limit": 500,
     "clipped": false
   }
