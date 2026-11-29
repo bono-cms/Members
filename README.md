@@ -1,17 +1,7 @@
-I've reviewed the `README.md` file and fixed the issues you mentioned:
+Members module
+=========
 
-1. **Fixed JSON formatting**: All single-line JSON responses have been reformatted into readable, multi-line blocks with proper indentation.
-2. **Added missing descriptions**: Added clear, concise explanations for endpoints that previously lacked them (e.g., what the endpoint actually does, when to use it, and what business logic it triggers).
-
-Here is the corrected `README.md`:
-
-```markdown
-# Members module
-============
-Membership system for Bono CMS: member accounts, authentication, profiles,
-a public directory, tags, optional profile moderation, 1-to-1 private
-messaging, and an events extension with analytics. Ships a server-rendered
-site area (Bootstrap 5) and a JSON API (JWT) for mobile apps and SPAs.
+Membership system for Bono CMS: member accounts, authentication, profiles, a public directory, tags, optional profile moderation, 1-to-1 private messaging, and an events extension with analytics. Ships a server-rendered site area (Bootstrap 5) and a JSON API (JWT) for mobile apps and SPAs.
 
 # Contents
 - [Requirements](#requirements)
@@ -872,4 +862,3 @@ automatically.
   At a few thousand events this is irrelevant; if the table grows, add a
   stored generated column `expires_at AS COALESCE(ends_at, starts_at) STORED`
   with an index and point the expression at it.
-```
