@@ -327,7 +327,23 @@ JSON API under `/api/v1/members/`. Uses JWT bearer tokens instead of
 cookies. Every endpoint accepts an optional `?lang=xx` parameter to select
 the language for translated fields.
 
-## Authentication
+# API
+
+JSON API under `/api/v1/members/`. Uses JWT bearer tokens instead of
+cookies. Every endpoint accepts an optional `?lang=xx` parameter to select
+the language for translated fields.
+
+The API is split into four areas:
+
+| Area                          | Covers                                                        |
+|-------------------------------|---------------------------------------------------------------|
+| [Auth](#api--auth)            | Login, password recovery, token validation, registration      |
+| [Members](#api--members)      | Own profile, avatar, password, public directory and profiles  |
+| [Chat](#api--chat)            | Conversations, threads, sending, polling, unread counters     |
+| [Events](#api--events)        | Public catalog, map, click tracking, event creation, analytics|
+
+## Conventions
+
 Protected endpoints expect:
 ```
 Authorization: Bearer <token>
@@ -337,7 +353,21 @@ Tokens are issued by the login endpoint, valid for `api.jwt_ttl` seconds.
 No refresh flow — re-login when expired. A missing or invalid token yields
 `401 { "error": "Unauthorized" }`.
 
-## Endpoints
+All paths below are relative to `/api/v1/members/`. Error payloads and
+status codes are shared across all areas — see [Error shape](#error-shape)
+and [Status codes](#status-codes).
+
+## API / Auth
+
+Login, password recovery, token validation, and registration.
+
+| Method | Endpoint             | Auth      |
+|--------|----------------------|-----------|
+| POST   | `/auth/login`        | Public    |
+| POST   | `/auth/recovery`     | Public    |
+| GET    | `/auth/whoami`       | Protected |
+| POST   | `/register`          | Public    |
+| POST   | `/register/resend`   | Protected |
 
 ### Log in
 `POST /api/v1/members/auth/login` — public.
@@ -420,6 +450,20 @@ Resends the registration confirmation email to the authenticated user. Returns a
 }
 ```
 **Errors:** `401`, `409` already confirmed.
+
+## API / Members
+
+The authenticated member's own profile, plus the public directory and
+public profiles.
+
+| Method | Endpoint       | Auth      |
+|--------|----------------|-----------|
+| GET    | `/me`          | Protected |
+| POST   | `/me/update`   | Protected |
+| POST   | `/me/avatar`   | Protected |
+| POST   | `/me/password` | Protected |
+| GET    | `/`            | Public    |
+| GET    | `/profile`     | Public    |
 
 ### Get my profile
 `GET /api/v1/members/me` — protected.
@@ -549,6 +593,19 @@ Returns the public profile of a confirmed member, including their selected tags.
 ```
 **Errors:** `400`, `404`.
 
+## API / Chat
+
+1-to-1 private messaging. All endpoints are protected.
+
+| Method | Endpoint        | Purpose                          |
+|--------|-----------------|----------------------------------|
+| GET    | `/chats`        | Inbox                            |
+| GET    | `/chat/thread`  | Message history                  |
+| POST   | `/chat/send`    | Send (idempotent via `client_id`)|
+| POST   | `/chat/start`   | Find or create a conversation    |
+| GET    | `/chat/poll`    | New messages since an id         |
+| GET    | `/chat/unread`  | Total unread count               |
+
 ### List my conversations (inbox)
 `GET /api/v1/members/chats` — protected.
 
@@ -641,6 +698,21 @@ Returns the total number of unread messages across all conversations for the aut
 }
 ```
 
+## API / Events
+
+Public catalog, map and click tracking, plus member event management and
+analytics.
+
+| Method | Endpoint                    | Auth      |
+|--------|-----------------------------|-----------|
+| GET    | `/events`                   | Public    |
+| GET    | `/events/view/:id`          | Public    |
+| GET    | `/events/:id/click`         | Public    |
+| GET    | `/events/render/map`        | Public    |
+| POST   | `/events/store`             | Protected |
+| GET    | `/me/events`                | Protected |
+| GET    | `/me/events/:id/analytics`  | Protected |
+
 ### List approved events
 `GET /api/v1/members/events` — public. Paginated, 20 per page.
 
@@ -720,14 +792,29 @@ matching the web catalog.
 **200:**
 ```json
 {
-  "data": [{ "id": 42, "title": "...", "latitude": 41.29, "longitude": 69.24, "location_name": "...", "starts_at": "2026-11-22 18:55:00", "url": "/events/42" }],
-  "meta": { "total": 1, "limit": 500, "clipped": false }
+  "data": [
+    {
+      "id": 42,
+      "title": "...",
+      "latitude": 41.29,
+      "longitude": 69.24,
+      "location_name": "...",
+      "starts_at": "2026-11-22 18:55:00",
+      "url": "https://example.com/events/42"
+    }
+  ],
+  "meta": {
+    "total": 1,
+    "limit": 500,
+    "clipped": false
+  }
 }
 ```
 
 **Note:** this endpoint returns `snake_case` keys and a reduced row — it
-differs from every other events endpoint. `url` is a relative web path.
-Malformed `bbox` or non-numeric `limit` are silently ignored.
+differs from every other events endpoint. `url` is an absolute URL to the
+event's public web page, built from the request's base URL. Malformed
+`bbox` or non-numeric `limit` are silently ignored.
 
 ### Create an event
 `POST /api/v1/members/events/store` — protected. Multipart.
@@ -798,6 +885,9 @@ Returns detailed analytics for a specific event owned by the authenticated membe
 **Errors:** `401`, `404`.
 
 ## Error shape
+
+Shared across all API areas.
+
 Non-validation errors:
 ```json
 {
@@ -816,6 +906,8 @@ Validation errors (422):
 
 ## Status codes
 
+Shared across all API areas.
+
 | Code | Meaning                                                |
 |------|--------------------------------------------------------|
 | 200  | OK                                                     |
@@ -829,6 +921,7 @@ Validation errors (422):
 | 409  | Conflict (resend when already confirmed)               |
 | 422  | Validation failure                                     |
 | 500  | Unhandled server error                                 |
+
 
 # Localization
 
